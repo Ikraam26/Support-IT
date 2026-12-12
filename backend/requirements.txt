@@ -1,0 +1,10 @@
+# --- RAG existant (inchangé) ---
+sentence-transformers
+chromadb
+pandas
+
+# --- Agent + protocole AG-UI ---
+pydantic-ai-slim[ag-ui,openai]>=2,<3
+fastapi
+uvicorn[standard]
+python-dotenv

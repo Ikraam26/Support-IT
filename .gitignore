@@ -1,0 +1,25 @@
+# ChromaDB (régénérable avec backend/scripts/build_index.py)
+data/chroma_db/
+
+# Python
+__pycache__/
+*.pyc
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+core-env/
+
+# Secrets
+.env
+.env.local
+
+# Node / Next.js
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Jupyter
+.ipynb_checkpoints/

@@ -1,0 +1,543 @@
+/* ---------- Charte inspirée de la palette Facebook ---------- */
+:root {
+  --brand: #1877f2;
+  --brand-hover: #166fe5;
+  --brand-dark: #385898;
+  --brand-soft: #e7f3ff;
+  --ink: #050505;
+  --ink-2: #65676b;
+  --ink-3: #8a8d91;
+  --line: #ced0d4;
+  --line-soft: #e4e6eb;
+  --hover: #e4e6eb;
+  --surface: #ffffff;
+  --canvas: #f0f2f5;
+  --ok: #31a24c;
+  --ko: #e41e3f;
+  --radius: 8px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  --font: "Segoe UI", Helvetica, Arial, system-ui, sans-serif;
+}
+
+/* Thème des composants de conversation */
+[data-copilotkit] {
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --muted: var(--canvas);
+  --muted-foreground: var(--ink-2);
+  --accent: var(--brand-soft);
+  --accent-foreground: var(--brand);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand);
+  --radius: 0.5rem;
+  --cpk-default-font-family: var(--font);
+  --cpk-font-sans: var(--font);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font-family: var(--font);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+button {
+  font: inherit;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ---------- Structure ---------- */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+}
+
+.workspace {
+  min-width: 0;
+  min-height: 0;
+  background: var(--canvas);
+}
+
+.support-chat {
+  height: 100%;
+}
+
+/* ---------- Barre supérieure (blanche) ---------- */
+.topbar {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 16px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.product {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.divider {
+  width: 1px;
+  height: 20px;
+  background: var(--line);
+}
+
+.product-sub {
+  color: var(--ink-2);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.service-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--canvas);
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+
+.dot-online {
+  background: var(--ok);
+}
+
+.dot-offline {
+  background: var(--ko);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--brand);
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--brand-hover);
+}
+
+/* ---------- Panneau gauche (sur fond gris) ---------- */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px 8px;
+  background: var(--canvas);
+  overflow-y: auto;
+}
+
+.section-title {
+  margin: 0 8px 6px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 52px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius);
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.nav-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.nav-item:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.nav-item:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.kb-card {
+  margin: auto 8px 0;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.kb-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.kb-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.kb-label {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* ---------- Écran d'accueil ---------- */
+.intake {
+  width: 100%;
+  padding-top: 24px;
+}
+
+.hero {
+  padding: 0 24px;
+}
+
+.hero-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.hero-eyebrow {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.hero-title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero-text {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.intake-body {
+  max-width: 808px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+}
+
+.intake-section {
+  margin: 0 0 10px 2px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.intake-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.request-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 0;
+  border-radius: var(--radius);
+  text-align: left;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.request-card:hover:not(:disabled) {
+  background: #f7f8fa;
+}
+
+.request-card:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.request-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.request-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.request-label {
+  font-weight: 600;
+}
+
+.request-hint {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* ---------- Zone de saisie ---------- */
+.support-chat [data-testid="copilot-chat-input"] {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  background: var(--surface);
+  transition: border-color 0.1s, box-shadow 0.1s;
+}
+
+.hero [data-testid="copilot-chat-input"] {
+  border-color: transparent;
+  background: var(--canvas);
+}
+
+.support-chat [data-testid="copilot-chat-input"]:focus-within {
+  border-color: var(--brand);
+  background: var(--surface);
+  box-shadow: 0 0 0 2px rgb(24 119 242 / 0.2);
+}
+
+.support-chat [data-testid="copilot-chat-textarea"] {
+  font-size: 15px;
+  padding-left: 4px;
+  color: var(--ink);
+}
+
+.support-chat [data-testid="copilot-chat-textarea"]::placeholder {
+  color: var(--ink-2);
+}
+
+/* Aligne la saisie de l'écran d'accueil sur le titre */
+.intake-input [data-copilotkit] > div {
+  max-width: none;
+  padding: 0;
+}
+
+.send-btn {
+  height: 36px;
+  margin-right: 4px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--brand);
+  cursor: pointer;
+}
+
+.send-btn:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+
+.send-btn:disabled {
+  color: #bcc0c4;
+  background: var(--hover);
+  cursor: default;
+}
+
+.send-btn.is-stop {
+  color: var(--ink);
+  background: var(--hover);
+}
+
+.send-btn.is-stop:hover:not(:disabled) {
+  background: #d8dadf;
+}
+
+/* ---------- Indicateur d'attente ---------- */
+.analyzing {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--ink-2);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.analyzing-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.analyzing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+  animation: analyzing-bounce 1.2s infinite ease-in-out;
+}
+
+.analyzing-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.analyzing-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes analyzing-bounce {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* ---------- Fil de la demande ---------- */
+.copilotKitUserMessage::before,
+.copilotKitAssistantMessage::before {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.copilotKitUserMessage::before {
+  content: "Vous";
+}
+
+.copilotKitAssistantMessage::before {
+  content: "Support informatique";
+  color: var(--brand);
+}
+
+.user-bubble {
+  max-width: 80%;
+  padding: 9px 14px;
+  border-radius: 18px;
+  font-size: 15px;
+  color: #fff;
+  background: var(--brand);
+}
+
+.copilotKitAssistantMessage {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .body {
+    grid-template-columns: 1fr;
+  }
+  .sidebar,
+  .divider,
+  .product-sub {
+    display: none;
+  }
+}
